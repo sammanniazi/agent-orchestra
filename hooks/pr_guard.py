@@ -18,7 +18,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import (  # noqa: E402
     ATTRIBUTION, all_bases, allow, block, current_branch, find_config,
-    flag_values, git_subcommand, read_hook_input, repo_entry, role, split_segments,
+    flag_values, git_subcommand, read_hook_input, repo_entry, resolve_path, role,
+    split_segments,
 )
 
 DEMO_PENDING = "<!-- orchestra:demo pending -->"
@@ -56,7 +57,7 @@ def branch_regex(entry):
 def read_body(args):
     for f in flag_values(args, "--body-file", "-F"):
         try:
-            with open(f if os.path.isabs(f) else os.path.join(cwd, f)) as fh:
+            with open(resolve_path(f, cwd), encoding="utf-8") as fh:
                 return fh.read()
         except OSError:
             block(f"pr-guard: can't read --body-file {f}")
@@ -149,7 +150,7 @@ for tokens in split_segments(command):
         files = flag_values(args, "-F", "--file")
         if files:
             try:
-                with open(files[0] if os.path.isabs(files[0]) else os.path.join(gcwd, files[0])) as fh:
+                with open(resolve_path(files[0], gcwd), encoding="utf-8") as fh:
                     msgs = [fh.read().rstrip("\n")]
             except OSError:
                 block(f"pr-guard: can't read commit message file {files[0]}")

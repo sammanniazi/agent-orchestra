@@ -1,6 +1,6 @@
 ---
 description: Architecture Decision Records — draft | list | accept NNNN | supersede NNNN "<title>"
-argument-hint: "<title>" | list | accept NNNN | reject NNNN | supersede NNNN "<title>"
+argument-hint: '"<title>" | list | accept NNNN | reject NNNN | supersede NNNN "<title>"'
 ---
 
 Arguments: `$ARGUMENTS`. ADRs live in `adr.dir` from `.orchestra.json` (default `docs/adr`).

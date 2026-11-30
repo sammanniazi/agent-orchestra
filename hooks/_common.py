@@ -22,6 +22,19 @@ def block(message):
     sys.exit(2)
 
 
+def resolve_path(path, cwd):
+    """Absolute path for a file named in a command. On Windows, Git Bash paths such as
+    /tmp/x or /c/Users/x mean nothing to native Python, so translate them with cygpath."""
+    if os.name == "nt" and path.startswith("/") and not os.path.exists(path):
+        try:
+            out = subprocess.run(["cygpath", "-w", path], capture_output=True, text=True, timeout=5)
+            if out.returncode == 0 and out.stdout.strip():
+                return out.stdout.strip()
+        except Exception:
+            pass
+    return path if os.path.isabs(path) else os.path.join(cwd, path)
+
+
 def allow():
     sys.exit(0)
 

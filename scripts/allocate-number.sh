@@ -23,6 +23,7 @@ n = (c.get("pr") or {}).get("numbering") or {}
 print(r.get("path", "."), n.get("prefix", "AA"), n.get("digits", 4))
 PY
 )
+digits="${digits%$'\r'}"   # Windows python ends lines with CRLF
 repo_dir="$root/$path"
 claims="$root/.orchestra/claims/$repo"
 lock="$root/.orchestra/locks/$repo.lock"
